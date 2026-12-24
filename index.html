@@ -1,0 +1,10 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shift Gap | Coverage Audit</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3ef;color:#103832;font:17px/1.5 system-ui;margin:5% auto;padding:0 5%;max-width:1080px}h1{font-size:clamp(42px,8vw,84px);letter-spacing:-.065em;margin:0}main{display:grid;grid-template-columns:2fr 3fr;gap:16px}section,form{padding:clamp(16px,3vw,32px);border-radius:22px;background:white}section{background:#103832;color:white}textarea,button{font:inherit;padding:12px;border-radius:10px}textarea{width:100%;font-family:monospace;margin:12px 0}button{background:#baf176;color:#103832;border:1px solid #103832;font-weight:bold;cursor:pointer;min-height:48px}button+button{background:white}strong{display:block;font-size:34px;color:#d8ff96}#bar{background:#ffab79;height:32px;position:relative;border-radius:6px;overflow:hidden}i{position:absolute;height:100%;background:#baf176}small{display:block;margin:12px 0}button:focus-visible,textarea:focus-visible{outline:4px solid #006ac0}@media(max-width:740px){main{grid-template-columns:1fr}}
+</style>
+<header>OPERATIONS &nbsp; / &nbsp; COVERAGE AUDIT<h1>Shift Gap</h1><p>Is someone on duty every minute from 09:00 to 17:00?</p></header>
+<main><form><label for=data>Shift start, end</label><small id=hint>One pair per line, HH:MM, same local day and time zone. No names or headers. Limit 500 rows.</small><textarea id=data aria-describedby=hint rows=5>09:00,14:00
+12:00,15:00</textarea><button>Audit shifts</button> <button type=button id=reset>Example</button><small id=message> Synthetic example</small></form>
+<section aria-live=polite aria-label="Coverage report"><strong id=summary></strong><p id=stats></p><div id=bar aria-hidden=true></div><small>09:00 → 17:00 · Green covered / orange uncovered</small><div id=detail></div></section></main>
+<p>One person minimum. Overlap counts once. Breaks must be split into separate shifts. Data stays in this tab.</p>
+<script src=core.js></script><script src=ui.js></script></html>

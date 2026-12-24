@@ -1,0 +1,1 @@
+{"name":"shift-gap-coverage-audit","version":"1.0.0","private":true,"scripts":{"test":"node test.js","build":"node --check core.js && node --check ui.js && node build.js"}}
