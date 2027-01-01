@@ -25,7 +25,7 @@ function headline(now, move) {
   if (!state.base.length && !state.needs.length) { h = 'Paste a rota to find its holes.'; l = 'Add who works when and how many people you need. Or load the example to see it work.'; }
   else if (!state.needs.length) { h = 'How many people do you need?'; l = 'Add at least one line, like Mon-Fri, 09:00, 17:00, 2.'; }
   else if (!now.short) { h = state.agreed.length ? 'Every hour is covered.' : 'This week has no holes.'; l = state.agreed.length ? `${state.agreed.length === 1 ? 'One person' : `${state.agreed.length} changes`} closed ${longHours(state.start)}, and the paid hours stayed at ${longHours(now.booked)}.` : `All ${longHours(now.required)} you need are covered.`; }
-  else { h = `This week is short ${longHours(now.short)}.`; l = state.agreed.length ? `It was ${longHours(state.start)}. ${state.agreed.length === 1 ? 'One agreed change' : `${state.agreed.length} agreed changes`} so far, and the paid hours are still ${longHours(now.booked)}.` : `${now.gaps.length === 1 ? 'There is one hole' : `There are ${now.gaps.length} holes`} in the rota. ${move ? 'Moving a shift can close some of it, with no extra paid hours.' : 'Moving shifts around would not close it.'}`; }
+  else { h = `This week is short ${longHours(now.short)}.`; l = state.agreed.length ? `It was ${longHours(state.start)}. ${state.agreed.length === 1 ? 'One agreed change' : `${state.agreed.length} agreed changes`} so far, and the paid time is still ${longHours(now.booked)}.` : `${now.gaps.length === 1 ? 'There is one hole' : `There are ${now.gaps.length} holes`} in the rota. ${move ? 'Moving shifts can close some of that time, with no extra paid hours.' : 'Moving shifts would not close that time.'}`; }
   if (state.bad) l += ' Lines with a mistake are left out until you fix them.';
   if ($('headline').textContent !== h) $('headline').textContent = h; $('lede').textContent = l;
 }
@@ -34,7 +34,7 @@ function ask(now, move) {
   const box = $('ask'), text = make('div'), row = make('p', 'row'), button = (label, cls, fn) => { const b = make('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); row.append(b); return b; };
   box.hidden = !state.base.length || !state.needs.length; box.replaceChildren(text, row);
   if (move) {
-    text.append(make('h2', '', `Ask ${move.name} to work ${clock(move.to.start)} to ${clock(move.to.end)} on ${DAY_NAMES[Math.floor(move.to.start / 1440) % 7]}`), make('blockquote', '', askText(move)));
+    text.append(make('h2', '', `Ask ${move.name} to work ${clock(move.to.start)}\u00a0to\u00a0${clock(move.to.end)} on ${DAY_NAMES[Math.floor(move.to.start / 1440) % 7]}`), make('blockquote', '', askText(move)));
     button('Said yes', 'yes', () => { state.agreed.push(move); draw('yes'); });
     button('Said no', 'quiet', () => { state.declined.push(move.id); draw('no'); });
     button('Copy message', 'quiet', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(askText(move)); b.textContent = 'Message copied'; } catch { const r = document.createRange(); r.selectNodeContents(text.querySelector('blockquote')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Press Ctrl+C to copy'; } });
