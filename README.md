@@ -1,30 +1,39 @@
-# Shift Gap | Coverage Audit
+# Shift Gap
 
-**[Live production app](https://shift-gap.amplify.app)**
+**[Open the app](https://shift-gap.amplify.app)**
 
-A static, evidence-first workplace-efficiency tool for one-person staffing coverage from 09:00 to 17:00 in a single local time zone. Paste anonymous start,end pairs (one per line). The app identifies uncovered intervals and overlapping booked time and suggests where coverage is missing. It sends no roster data anywhere and uses no external libraries.
+A small team's rota has holes nobody sees until the day. Shift Gap shows the hours you're short of people, then tells you who to ask, one person at a time, without adding paid hours.
 
-## Try the realistic synthetic case
-1. Click Example: 09:00–14:00 and 12:00–15:00. Eight hours booked, six hours covered, two hours uncovered (15:00–17:00).
-2. Change the second shift to 14:00–17:00 and select Audit shifts. Eight hours covered, zero uncovered.
-3. Enter an invalid overnight row. The input is rejected and stale results are cleared. Reset with Example.
+## What it does
+1. **Finds the holes.** Paste the week from a spreadsheet and say how many people you need, by day and time. Shifts past midnight work.
+2. **Picks one person to ask.** It tries every shift at every 15-minute start within your limit and picks the single move that closes the most missing time. The shift keeps its length, so paid hours don't change.
+3. **Takes no for an answer.** If they can't, press **Said no**. It leaves that shift alone and finds the next best person.
+4. **Says when moving isn't enough.** What's left is listed as extra cover you need.
+5. **Hands back the rota** as a CSV.
 
-This illustrates a coverage calculation, not a staffing recommendation. Split breaks manually. It excludes overnight shifts, multiple-person requirements, employee identities, and actual attendance verification.
+Nobody gets double booked, and a move never leaves less than 11 hours off between working days. You can change both limits.
 
-## Reproduce locally
-Node 20+; no dependencies or AWS credentials needed.
+## The example
+Seven people cover a front desk that opens 08:00 to 20:00 on weekdays and 09:00 to 17:00 on Saturday. The week is 14 hours short. Four yeses bring it down to 3, with the same 167 paid hours. The last 3 hours, Saturday 14:00 to 17:00, need extra cover.
 
+## Privacy
+Everything runs in the tab. The page's security policy blocks every outside connection, there's no storage, and closing the tab clears the rota.
+
+## Run it
 ```sh
-npm test
-npm run build
+npm test                      # Node 20 or newer, nothing to install
+python3 -m http.server 8080   # then open http://localhost:8080
 ```
 
-Open dist/index.html or serve dist with any static web server. Optional browser QA: Python Playwright with Chromium, set CHROMIUM to your installed browser path, then python qa.py.
+## How it's checked
+- Coverage matches a second, separate minute-by-minute count on 300 random weeks.
+- On 150 random weeks, each suggested move closes exactly what it says, and no allowed 15-minute move does better.
+- Across whole plans, paid hours never change and nobody is double booked.
 
-## Release evidence
-- Four baseline, seven invalid-input and 256 exhaustive coverage patterns passed.
-- Actual live Amplify preview and production tested: 120-minute gap, fully covered correction, keyboard and invalid-input recovery; zero project console errors.
-- All three production assets compared byte-for-byte to this release. Mobile layouts tested with identical release bytes at 360px.
-- Built with AI assistance from ChatGPT, using the AWS Agent Toolkit Amplify skill v3 for architecture and packaging. Deployed the prebuilt static assets to AWS Amplify Gen 3 Basic (USD 0/month, overages disabled); no backend, external data, or paid plan.
+After the first move, the app keeps picking the best next one. That's easy to follow, but a different set of moves could sometimes close more.
 
-Built for the AWS Amplify Your Ideas Competition.
+## What it doesn't know
+Contracts, skills, holidays and local working-time law. The person making the rota decides, and so does the person being asked. The names in the example are made up.
+
+## Built with
+Plain JavaScript on AWS Amplify's free Basic plan. The first release was designed, packaged and deployed with the Amplify skill from the AWS Agent Toolkit. AI tools (ChatGPT and Claude) helped with design, code and testing. Typeface: Bricolage Grotesque, SIL Open Font License, in `fonts/`. Code: MIT.

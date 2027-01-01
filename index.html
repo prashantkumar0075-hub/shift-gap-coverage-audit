@@ -1,10 +1,35 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shift Gap | Coverage Audit</title>
-<style>
-*{box-sizing:border-box}body{background:#edf3ef;color:#103832;font:17px/1.5 system-ui;margin:5% auto;padding:0 5%;max-width:1080px}h1{font-size:clamp(42px,8vw,84px);letter-spacing:-.065em;margin:0}main{display:grid;grid-template-columns:2fr 3fr;gap:16px}section,form{padding:clamp(16px,3vw,32px);border-radius:22px;background:white}section{background:#103832;color:white}textarea,button{font:inherit;padding:12px;border-radius:10px}textarea{width:100%;font-family:monospace;margin:12px 0}button{background:#baf176;color:#103832;border:1px solid #103832;font-weight:bold;cursor:pointer;min-height:48px}button+button{background:white}strong{display:block;font-size:34px;color:#d8ff96}#bar{background:#ffab79;height:32px;position:relative;border-radius:6px;overflow:hidden}i{position:absolute;height:100%;background:#baf176}small{display:block;margin:12px 0}button:focus-visible,textarea:focus-visible{outline:4px solid #006ac0}@media(max-width:740px){main{grid-template-columns:1fr}}
-</style>
-<header>OPERATIONS &nbsp; / &nbsp; COVERAGE AUDIT<h1>Shift Gap</h1><p>Is someone on duty every minute from 09:00 to 17:00?</p></header>
-<main><form><label for=data>Shift start, end</label><small id=hint>One pair per line, HH:MM, same local day and time zone. No names or headers. Limit 500 rows.</small><textarea id=data aria-describedby=hint rows=5>09:00,14:00
-12:00,15:00</textarea><button>Audit shifts</button> <button type=button id=reset>Example</button><small id=message> Synthetic example</small></form>
-<section aria-live=polite aria-label="Coverage report"><strong id=summary></strong><p id=stats></p><div id=bar aria-hidden=true></div><small>09:00 → 17:00 · Green covered / orange uncovered</small><div id=detail></div></section></main>
-<p>One person minimum. Overlap counts once. Breaks must be split into separate shifts. Data stays in this tab.</p>
-<script src=core.js></script><script src=ui.js></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Gap: close the holes in your rota without adding hours</title>
+<meta name="description" content="Paste a weekly rota. Shift Gap finds the hours you're short-staffed and who to ask, one person at a time, without adding paid hours.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23274c9b' d='M0 2h7v5H0zM9 9h7v5H9zM0 9h5v5H0z'/%3E%3Cpath fill='%23e3175b' d='M9 2h7v5H9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">Shift Gap</p>
+  <h1 id="headline" aria-live="polite"></h1>
+  <p id="lede"></p>
+</header>
+<main>
+  <section id="ask" aria-label="Who to ask next"></section>
+  <section id="board" aria-label="The week, day by day"><div id="hours" aria-hidden="true"></div><div id="days"></div>
+    <p class="key"><span><i class="k shift"></i>On shift</span><span><i class="k gap"></i>Short of people</span><span><i class="k ghost"></i>Where the shift would go</span><span><i class="k moved"></i>Agreed change</span></p></section>
+  <section id="edit" aria-labelledby="edit-title">
+    <h2 id="edit-title">Your rota</h2>
+    <p>Paste rows from a spreadsheet or type them. Shift Gap sends nothing anywhere, and closing this tab clears it.</p>
+    <div class="cols">
+      <div><label for="shifts">Who works when: name, days, start, end</label><textarea id="shifts" rows="10" spellcheck="false" autocomplete="off" aria-describedby="shift-errors"></textarea><ul id="shift-errors" class="errors" role="status"></ul></div>
+      <div><label for="needs">How many people you need: days, start, end, people</label><textarea id="needs" rows="4" spellcheck="false" autocomplete="off" aria-describedby="need-errors"></textarea><ul id="need-errors" class="errors" role="status"></ul>
+        <div class="rules"><label for="reach">Move a shift by up to</label><select id="reach"><option value="60">1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240" selected>4 hours</option></select>
+        <label for="rest">Keep between working days</label><select id="rest"><option value="0">no set rest</option><option value="480">8 hours off</option><option value="660" selected>11 hours off</option><option value="720">12 hours off</option></select></div></div>
+    </div>
+    <p class="row"><button type="button" id="example" class="quiet">Load the example</button><button type="button" id="clear" class="quiet">Clear the rota</button></p>
+  </section>
+</main>
+<footer><p>Shift Gap suggests who to ask. It doesn't know contracts, skills or local working-time law, so the person making the rota decides, and so does the person being asked.</p></footer>
+<script type="module" src="ui.js"></script>
+</body></html>
