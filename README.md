@@ -36,4 +36,4 @@ After the first move, the app keeps picking the best next one. That's easy to fo
 Contracts, skills, holidays and local working-time law. The person making the rota decides, and so does the person being asked. The names in the example are made up.
 
 ## Built with
-Plain JavaScript on AWS Amplify's free Basic plan. The first release was designed, packaged and deployed with the Amplify skill from the AWS Agent Toolkit. AI tools (ChatGPT and Claude) helped with design, code and testing. Typeface: Bricolage Grotesque, SIL Open Font License, in `fonts/`. Code: MIT.
+Plain JavaScript on AWS Amplify's free Basic plan. The first release was designed, packaged and deployed with the Amplify skill from the AWS Agent Toolkit. The record kept with that release is in [docs/skill-proof.txt](docs/skill-proof.txt). AI tools (ChatGPT and Claude) helped with design, code and testing. Typeface: Bricolage Grotesque, SIL Open Font License, in `fonts/`. Code: MIT.
